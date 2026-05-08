@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Eman</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(270deg, #ffdde1, #ee9ca7, #ffc3a0, #ffafbd);
+      background-size: 800% 800%;
+      animation: gradientShift 20s ease infinite;
+      overflow: hidden;
+      text-align: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    @keyframes gradientShift {
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+    h1 {
+      color: white;
+      margin-top: 40px;
+      font-size: 3em;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px gold; }
+      to { text-shadow: 0 0 20px red, 0 0 30px orange; }
+    }
+    .btn {
+      margin: 20px;
+      padding: 12px 25px;
+      font-size: 1.2em;
+      background: gold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: orange;
+      transform: scale(1.1);
+    }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 80px;
+      height: 100px;
+      border-radius: 50%;
+      animation: float 10s infinite ease-in;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-110vh); }
+    }
+    .stars {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+    .rocket {
+      position: absolute;
+      bottom: 0;
+      width: 6px;
+      height: 20px;
+      background: red;
+      animation: launch 2s ease-out forwards;
+    }
+    @keyframes launch {
+      0% { transform: translateY(0); opacity:1; }
+      80% { transform: translateY(-80vh); opacity:1; }
+      100% { transform: translateY(-100vh); opacity:0; }
+    }
+    .explosion {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: yellow;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+    }
+    @keyframes explode {
+      from { transform: scale(1); opacity:1; }
+      to { transform: scale(10); opacity:0; }
+    }
+    .top-text {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: white;
+      font-size: 1.2em;
+    }
+    .top-text-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: white;
+      font-size: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy Birthday Eman!</h1>
+
+  <div class="top-text">7/10/2024</div>
+  <div class="top-text-right">Together Forever</div>
+
+  <button class="btn" onclick="showMessage()">Show Message</button>
+  <button class="btn" onclick="document.getElementById('song').play()">Play Song</button>
+  <audio id="song" src="https://serv100.albumaty.com/dl/non/nancy-ajram/albums/sh5bt-sh5abet/06.3eed_Melad.mp3"></audio>
+
+  <script>
+    function showMessage() {
+      alert("Happy Birthday my favorite girl 💖");
+    }
+
+    // Balloons always
+    launchBalloons(10);
+
+    function launchBalloons(count) {
+      for (let i=0; i<count; i++) {
+        let balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.style.left = Math.random()*100+"%";
+        balloon.style.background = ["red","blue","green","yellow","purple"][Math.floor(Math.random()*5)];
+        balloon.style.animationDelay = i+"s";
+        document.body.appendChild(balloon);
+      }
+    }
+
+    // Continuous fireworks
+    startFireworks();
+
+    function startFireworks() {
+      setInterval(()=>{
+        let rocket = document.createElement("div");
+        rocket.className = "rocket";
+        rocket.style.left = Math.random()*100+"%";
+        document.body.appendChild(rocket);
+        setTimeout(()=>{
+          let explosion = document.createElement("div");
+          explosion.className = "explosion";
+          explosion.style.left = rocket.style.left;
+          explosion.style.top = "20%";
+          document.body.appendChild(explosion);
+          setTimeout(()=>explosion.remove(),1000);
+        },1800);
+        setTimeout(()=>rocket.remove(),2000);
+      },1500);
+    }
+
+    // Stars
+    for (let i=0; i<50; i++) {
+      let star = document.createElement("div");
+      star.className = "stars";
+      star.style.left = Math.random()*100+"%";
+      star.style.top = Math.random()*100+"%";
+      document.body.appendChild(star);
+    }
+  </script>
+</body>
+</html>
